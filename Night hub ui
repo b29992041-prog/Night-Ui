@@ -76,7 +76,7 @@ local function fire(name, ...)
 end
 
 local TABS = {
-	{key = "main",    title = "MAIN",    sub = "Farm, steal and race",     icon = "main"},
+	{key = "main",    title = "MAIN",    sub = "Core universal tools",     icon = "main"},
 	{key = "player",  title = "PLAYER",  sub = "Speed, fly and move",      icon = "player"},
 	{key = "visual",  title = "VISUAL",  sub = "ESP and highlights",       icon = "esp"},
 	{key = "server",  title = "SERVER",  sub = "Hop and find servers",     icon = "server"},
@@ -87,23 +87,17 @@ local TABS = {
 	{key = "aim",     title = "AIM",     sub = "Aim tools",                icon = "combat"},
 }
 local CONTENT = {
-	main = {order = {"Farm", "Steal", "Race"}, chips = {
-		Farm = {
-			{"AUTO FARM", "Farm eggs and collect cash for you", "farming", {{"Auto Farm", "toggle", true}, {"Auto Collect", "toggle"}}},
-			{"SELL", "Sell pets when the bag is full", "shop", {{"Auto Sell", "toggle", true}, {"Sell All", "action"}}},
-			{"PLANT", "Plant and upgrade eggs", "crafts", {{"Auto Plant", "toggle"}, {"Auto Upgrade", "toggle"}}},
-			{"MOVE", "How the farm travels", "teleport", {{"Safe Walk", "toggle", true}, {"Go Home", "action"}}},
+	main = {order = {"Move", "Tools"}, chips = {
+		Move = {
+			{"MOVEMENT", "Character movement options", "player", {{"Fly", "toggle"}, {"Noclip", "toggle"}}},
+			{"TELEPORT", "Quick position helpers", "teleport", {{"Click TP", "toggle"}, {"Reset", "action"}}},
 		},
-		Steal = {
-			{"STEAL", "Grab from other plots", "holdskill", {{"Auto Steal", "toggle"}, {"Steal Rare", "toggle"}}},
-			{"TARGET", "Who to take from", "raid", {{"Nearest Plot", "toggle", true}, {"Random Plot", "toggle"}}},
-		},
-		Race = {
-			{"RACE", "Join and finish runs", "racev4", {{"Auto Race", "toggle"}, {"Auto Boost", "toggle"}}},
-			{"REWARD", "Collect your prizes", "fruit", {{"Auto Claim", "toggle"}, {"Auto Spin", "toggle"}}},
+		Tools = {
+			{"UTILITY", "General session helpers", "misc", {{"Anti AFK", "toggle"}, {"FPS Boost", "toggle"}}},
+			{"VISUALS", "Basic visibility helpers", "esp", {{"ESP Players", "toggle"}, {"Highlights", "toggle"}}},
 		},
 	}},
-	player  = {rows = {{"Fly", "toggle"}, {"Reset", "action"}}},
+	player  = {rows = {{"Fly", "toggle"}, {"Noclip", "toggle"}, {"Reset", "action"}}},
 	visual  = {rows = {{"ESP Players", "toggle"}, {"Highlights", "toggle"}}},
 	server  = {rows = {{"Server Hop", "action"}, {"Rejoin", "action"}}},
 	config  = {rows = {{"Save Config", "action"}, {"Load Config", "action"}}},
@@ -457,21 +451,18 @@ local VI = {
 	["Infinite Days"] = "Vô hạn ngày", ["Forever"] = "Vĩnh viễn",
 	["MAIN"] = "CHÍNH", ["PLAYER"] = "NGƯỜI CHƠI", ["VISUAL"] = "HIỂN THỊ", ["SERVER"] = "MÁY CHỦ",
 	["CONFIG"] = "CẤU HÌNH", ["SETTING"] = "CÀI ĐẶT", ["CHANNEL"] = "KÊNH", ["MISC"] = "KHÁC", ["AIM"] = "NGẮM",
-	["Farm, steal and race"] = "Cày, trộm và đua", ["Speed, fly and move"] = "Tốc độ, bay và di chuyển",
+	["Core universal tools"] = "Công cụ chung cốt lõi", ["Speed, fly and move"] = "Tốc độ, bay và di chuyển",
 	["ESP and highlights"] = "ESP và làm nổi bật", ["Hop and find servers"] = "Đổi và tìm máy chủ",
 	["Save and load your setup"] = "Lưu và tải cấu hình", ["Customize your hub"] = "Tùy chỉnh menu",
 	["Discord and update log"] = "Discord và nhật ký cập nhật", ["Other useful features"] = "Tính năng hữu ích khác",
 	["Aim tools"] = "Công cụ ngắm",
-	["Farm"] = "Cày", ["Steal"] = "Trộm", ["Race"] = "Đua",
-	["AUTO FARM"] = "TỰ ĐỘNG CÀY", ["Farm eggs and collect cash for you"] = "Tự cày trứng và thu tiền cho bạn",
-	["Auto Farm"] = "Tự động cày", ["Auto Collect"] = "Tự thu thập",
-	["SELL"] = "BÁN", ["Sell pets when the bag is full"] = "Bán pet khi đầy túi", ["Auto Sell"] = "Tự động bán", ["Sell All"] = "Bán tất cả",
-	["PLANT"] = "TRỒNG", ["Plant and upgrade eggs"] = "Trồng và nâng cấp trứng", ["Auto Plant"] = "Tự động trồng", ["Auto Upgrade"] = "Tự nâng cấp",
-	["MOVE"] = "DI CHUYỂN", ["How the farm travels"] = "Cách di chuyển khi cày", ["Safe Walk"] = "Đi an toàn", ["Go Home"] = "Về nhà",
-	["STEAL"] = "TRỘM", ["Grab from other plots"] = "Lấy từ ô đất người khác", ["Auto Steal"] = "Tự động trộm", ["Steal Rare"] = "Trộm đồ hiếm",
-	["TARGET"] = "MỤC TIÊU", ["Who to take from"] = "Lấy của ai", ["Nearest Plot"] = "Ô gần nhất", ["Random Plot"] = "Ô ngẫu nhiên",
-	["RACE"] = "ĐUA", ["Join and finish runs"] = "Tham gia và hoàn thành", ["Auto Race"] = "Tự động đua", ["Auto Boost"] = "Tự tăng tốc",
-	["REWARD"] = "PHẦN THƯỞNG", ["Collect your prizes"] = "Nhận phần thưởng", ["Auto Claim"] = "Tự nhận thưởng", ["Auto Spin"] = "Tự quay",
+	["Move"] = "Di chuyển", ["Tools"] = "Công cụ",
+	["MOVEMENT"] = "DI CHUYỂN", ["Character movement options"] = "Tùy chọn di chuyển nhân vật",
+	["Noclip"] = "Xuyên tường",
+	["TELEPORT"] = "DỊCH CHUYỂN", ["Quick position helpers"] = "Hỗ trợ vị trí nhanh",
+	["Click TP"] = "Dịch chuyển chuột",
+	["UTILITY"] = "TIỆN ÍCH", ["General session helpers"] = "Hỗ trợ phiên chơi chung",
+	["VISUALS"] = "HIỂN THỊ", ["Basic visibility helpers"] = "Hỗ trợ hiển thị cơ bản",
 	["Fly"] = "Bay", ["Reset"] = "Đặt lại", ["ESP Players"] = "ESP người chơi", ["Highlights"] = "Làm nổi bật",
 	["Server Hop"] = "Đổi máy chủ", ["Rejoin"] = "Vào lại", ["Save Config"] = "Lưu cấu hình", ["Load Config"] = "Tải cấu hình",
 	["Language"] = "Ngôn ngữ", ["Notifications"] = "Thông báo", ["Test Notification"] = "Thử thông báo", ["Reset UI Position"] = "Đặt lại vị trí menu",
